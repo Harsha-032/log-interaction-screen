@@ -2,6 +2,10 @@
 
 A next-generation, AI-powered CRM interface designed for Life Science representatives. Instead of manually filling out tedious forms, reps can simply type or speak naturally into an AI assistant, which intelligently extracts entities, queries databases, and populates the CRM in real-time.
 
+## Live URL
+
+[Visit the Live Demo](ai-hcp.netlify.app)
+
 ## 🌟 Key Features
 
 *   **Agentic Form Filling:** A LangGraph agent powered by Groq's `Llama-3.3` extracts complex intents (Sentiment, Topics, Follow-ups, Attendees) from natural language and instantly updates the React UI.
@@ -86,7 +90,7 @@ If you prefer not to install Node or Python locally, you can spin up the entire 
    ```
 3. Run the following command:
    ```bash
-   docker-compose up --build
+   docker compose up --build
    ```
 This will automatically build the React frontend and FastAPI backend containers and link them together. You can then access the app at `http://localhost:5173`.
 
