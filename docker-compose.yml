@@ -1,0 +1,30 @@
+version: '3.8'
+
+services:
+  backend:
+    build: 
+      context: ./hcp-crm-api
+      dockerfile: Dockerfile
+    ports:
+      - "8000:8000"
+    env_file:
+      - ./hcp-crm-api/.env
+    environment:
+      - PORT=8000
+    volumes:
+      - ./hcp-crm-api:/app
+
+  frontend:
+    build:
+      context: ./hcp-crm-client
+      dockerfile: Dockerfile
+    ports:
+      - "5173:5173"
+    environment:
+      # This points to the locally mapped backend port for testing
+      - VITE_API_URL=http://localhost:8000
+    volumes:
+      - ./hcp-crm-client:/app
+      - /app/node_modules
+    depends_on:
+      - backend
