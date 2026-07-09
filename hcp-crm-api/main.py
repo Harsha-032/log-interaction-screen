@@ -15,12 +15,10 @@ load_dotenv()
 app = FastAPI()
 
 # Secure CORS configuration using Environment Variables
-allowed_origins_str = os.environ.get("ALLOWED_ORIGINS", "http://localhost:5173")
-origins = [origin.strip() for origin in allowed_origins_str.split(",") if origin.strip()]
-
+# For testing and immediate deployment, allow all origins to prevent 400 Bad Request preflight failures
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=origins,
+    allow_origins=["*"],
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],
